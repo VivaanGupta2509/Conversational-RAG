@@ -1,0 +1,92 @@
+[
+  {
+    "conversation_id": "conv1",
+    "turns": [
+      {
+        "query": "What are the pricing tiers for NimbusStack?",
+        "relevant_doc_ids": ["d1"],
+        "answer_keywords": ["Starter", "Growth", "Enterprise"]
+      },
+      {
+        "query": "Does the Enterprise tier include HIPAA compliance?",
+        "relevant_doc_ids": ["d8"],
+        "answer_keywords": ["HIPAA", "Enterprise", "Business Associate"]
+      },
+      {
+        "query": "What about data retention for that tier?",
+        "relevant_doc_ids": ["d7"],
+        "answer_keywords": ["Enterprise", "1 year", "30 days"]
+      }
+    ]
+  },
+  {
+    "conversation_id": "conv2",
+    "turns": [
+      {
+        "query": "How does authentication work for the API?",
+        "relevant_doc_ids": ["d3"],
+        "answer_keywords": ["API key", "OAuth2"]
+      },
+      {
+        "query": "How often do I need to rotate it?",
+        "relevant_doc_ids": ["d3"],
+        "answer_keywords": ["90 days"]
+      },
+      {
+        "query": "Is there a rate limit I should know about?",
+        "relevant_doc_ids": ["d15"],
+        "answer_keywords": ["requests per minute", "429"]
+      }
+    ]
+  },
+  {
+    "conversation_id": "conv3",
+    "turns": [
+      {
+        "query": "What's the uptime guarantee?",
+        "relevant_doc_ids": ["d5"],
+        "answer_keywords": ["99.95%"]
+      },
+      {
+        "query": "What happens if you don't meet it?",
+        "relevant_doc_ids": ["d5"],
+        "answer_keywords": ["service credits", "10%", "50%"]
+      },
+      {
+        "query": "Can I get support during one of those?",
+        "relevant_doc_ids": ["d16", "d6"],
+        "answer_keywords": ["status page", "postmortem", "incident"]
+      }
+    ]
+  },
+  {
+    "conversation_id": "conv4",
+    "turns": [
+      {
+        "query": "Can I restrict which regions my app deploys to?",
+        "relevant_doc_ids": ["d4"],
+        "answer_keywords": ["region", "us-east-1", "eu-west-1"]
+      },
+      {
+        "query": "Does that also apply to backups?",
+        "relevant_doc_ids": ["d12"],
+        "answer_keywords": ["daily", "snapshots", "retained"]
+      }
+    ]
+  },
+  {
+    "conversation_id": "conv5",
+    "turns": [
+      {
+        "query": "What triggers autoscaling?",
+        "relevant_doc_ids": ["d10"],
+        "answer_keywords": ["CPU", "70%", "cooldown"]
+      },
+      {
+        "query": "Can I get notified before it gets there?",
+        "relevant_doc_ids": ["d11"],
+        "answer_keywords": ["budget", "alert", "threshold"]
+      }
+    ]
+  }
+]

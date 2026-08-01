@@ -1,0 +1,82 @@
+[
+  {
+    "id": "d1",
+    "title": "Pricing Tiers",
+    "text": "NimbusStack offers three pricing tiers: Starter, Growth, and Enterprise. Starter is free for up to 2 projects and 1 team member. Growth costs $49 per month per project and adds unlimited team members plus priority builds. Enterprise is custom-priced and includes dedicated infrastructure, SSO, and a named account manager. All tiers can be upgraded or downgraded at any time from the billing dashboard."
+  },
+  {
+    "id": "d2",
+    "title": "Security Overview",
+    "text": "All data on NimbusStack is encrypted at rest using AES-256 and in transit using TLS 1.3. NimbusStack is SOC 2 Type II certified and ISO 27001 certified. Access to production systems requires hardware security keys for all employees. Customers can request a copy of the latest penetration test summary from support."
+  },
+  {
+    "id": "d3",
+    "title": "API Authentication",
+    "text": "NimbusStack's API supports two authentication methods: static API keys and OAuth2 client credentials. API keys are scoped to a single project and should be rotated every 90 days for security. OAuth2 tokens expire after 1 hour and must be refreshed using a refresh token. Both methods require requests to be sent over HTTPS."
+  },
+  {
+    "id": "d4",
+    "title": "Deployment Regions",
+    "text": "NimbusStack deploys applications to three regions: us-east-1, eu-west-1, and ap-southeast-1. Customers on the Growth and Enterprise tiers can choose a specific region for data residency requirements. Starter tier customers are automatically deployed to the nearest available region. Cross-region replication is available as an add-on for Enterprise customers."
+  },
+  {
+    "id": "d5",
+    "title": "Service Level Agreement",
+    "text": "NimbusStack guarantees 99.95% uptime per calendar month for Growth and Enterprise customers. If uptime falls below this guarantee, customers are eligible for service credits ranging from 10% to 50% of their monthly bill, depending on the severity of the shortfall. Credits must be requested within 30 days of the incident via a support ticket. The SLA does not cover scheduled maintenance windows announced at least 48 hours in advance."
+  },
+  {
+    "id": "d6",
+    "title": "Support Tiers",
+    "text": "NimbusStack provides three support tiers: Community support via forums for Starter customers, Standard support with a 24-hour email response time for Growth customers, and Premium support with 24/7 phone and chat access and a 1-hour response time for critical issues for Enterprise customers. Premium support customers also get a dedicated Slack channel with the NimbusStack engineering team."
+  },
+  {
+    "id": "d7",
+    "title": "Data Retention Policy",
+    "text": "By default, NimbusStack retains application logs and metrics for 30 days. Enterprise customers can configure retention periods up to 1 year for compliance purposes. Customers may submit a data deletion request at any time, which is processed within 14 days. Backups are subject to a separate retention schedule described in the backup policy documentation."
+  },
+  {
+    "id": "d8",
+    "title": "Compliance Certifications",
+    "text": "NimbusStack supports compliance with GDPR and CCPA for all customers, including data processing agreements available on request. HIPAA compliance, including signed Business Associate Agreements, is available only on the Enterprise tier and requires enabling the Enterprise Compliance Add-on. Starter and Growth tiers are not eligible for HIPAA workloads."
+  },
+  {
+    "id": "d9",
+    "title": "Networking and VPC",
+    "text": "NimbusStack supports VPC peering and private endpoints for customers on the Growth and Enterprise tiers, allowing traffic to bypass the public internet. Firewall rules can be configured per project to restrict inbound traffic by IP range. Private endpoints require a static IP allowlist to be configured before activation."
+  },
+  {
+    "id": "d10",
+    "title": "Autoscaling",
+    "text": "NimbusStack automatically scales application instances horizontally based on CPU and memory utilization. The default scale-up trigger is 70% average CPU utilization sustained for 2 minutes. There is a 5-minute cooldown period after a scaling event to prevent thrashing. Enterprise customers can define custom scaling triggers based on request queue depth."
+  },
+  {
+    "id": "d11",
+    "title": "Billing Alerts",
+    "text": "Customers can configure budget threshold alerts that trigger an email or webhook notification once spending crosses a defined percentage of the monthly budget. Alerts can be set at 50%, 75%, 90%, and 100% of budget. Webhook notifications include the current spend, projected spend, and the triggering threshold in the payload."
+  },
+  {
+    "id": "d12",
+    "title": "Backup Policy",
+    "text": "NimbusStack takes daily automated snapshots of application databases. Starter and Growth tier backups are retained for 7 days. Enterprise tier backups are retained for 30 days by default, with an option to extend retention to 1 year for an additional fee. Restoring from a backup can be initiated from the dashboard and typically completes within 30 minutes."
+  },
+  {
+    "id": "d13",
+    "title": "Account Onboarding",
+    "text": "To get started with NimbusStack, create an account, verify your organization's domain via a DNS TXT record, and invite team members by email. New organizations are placed on the Starter tier by default. Domain verification is required before SSO or custom email domains can be enabled."
+  },
+  {
+    "id": "d14",
+    "title": "Third-Party Integrations",
+    "text": "NimbusStack integrates natively with Slack, PagerDuty, and Datadog for alerting and monitoring. A generic webhook API is also available for building custom integrations. Slack integration supports routing alerts to specific channels based on severity. PagerDuty integration is only available on Growth and Enterprise tiers."
+  },
+  {
+    "id": "d15",
+    "title": "API Rate Limits",
+    "text": "The NimbusStack API enforces rate limits of 100 requests per minute for Starter tier, 1000 requests per minute for Growth tier, and custom negotiated limits for Enterprise tier. Exceeding the rate limit returns an HTTP 429 response with a Retry-After header. Rate limits are applied per API key, not per account."
+  },
+  {
+    "id": "d16",
+    "title": "Incident Response",
+    "text": "NimbusStack publishes real-time incident updates on its public status page. For incidents affecting Growth and Enterprise customers, a postmortem report is published within 5 business days of resolution. Enterprise customers with Premium support can request a live incident bridge call during major outages."
+  }
+]
