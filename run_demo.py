@@ -4,8 +4,12 @@ Run a few multi-turn demo conversations through all three pipeline modes
 (basic / rewrite / extended) and print a side-by-side comparison.
 
 Usage:
-    python run_demo.py                # run built-in demo conversations
-    python run_demo.py --interactive  # chat interactively (extended mode)
+    python run_demo.py                          # run built-in demo conversations (all 3 modes)
+    python run_demo.py --interactive             # chat interactively (default mode: extended)
+    python run_demo.py --interactive --mode basic     # chat using ONLY the basic pipeline
+    python run_demo.py --interactive --mode rewrite   # chat using ONLY the rewrite pipeline
+    python run_demo.py --interactive --mode extended  # chat using ONLY the extended pipeline
+    python run_demo.py --interactive --compare        # every message answered by all 3 modes at once
 """
 import argparse
 
@@ -59,10 +63,37 @@ def run_demo():
         print()
 
 
-def run_interactive():
+def run_interactive(mode: str = "extended", compare: bool = False):
     docs = load_corpus()
-    pipeline = ConversationalRAG(docs=docs, mode="extended")
-    print("Interactive mode (extended pipeline: rewrite + hybrid + rerank).")
+
+    if compare:
+        pipelines = {m: ConversationalRAG(docs=docs, mode=m) for m in VALID_MODES}
+        print("Interactive mode - COMPARE ALL 3 (basic / rewrite / extended) on every message.")
+        print("Type 'quit' to exit, 'reset' to clear history.\n")
+        while True:
+            try:
+                query = input("You: ").strip()
+            except (EOFError, KeyboardInterrupt):
+                break
+            if not query:
+                continue
+            if query.lower() in {"quit", "exit"}:
+                break
+            if query.lower() == "reset":
+                for p in pipelines.values():
+                    p.reset()
+                print("(history cleared for all 3)\n")
+                continue
+            for m in VALID_MODES:
+                out = pipelines[m].ask(query)
+                print_turn(m, out)
+            print()
+        return
+
+    pipeline = ConversationalRAG(docs=docs, mode=mode)
+    print(f"Interactive mode - answering with: [{mode}]  ({pipeline.retriever.name})")
+    print("Every answer below is coming from this one pipeline. Use --mode to change it,")
+    print("or --compare to see all 3 side-by-side per message.")
     print("Type 'quit' to exit, 'reset' to clear history.\n")
     while True:
         try:
@@ -80,14 +111,18 @@ def run_interactive():
         out = pipeline.ask(query)
         if out["rewritten_query"] != out["query"]:
             print(f"  (rewritten -> {out['rewritten_query']})")
-        print(f"Assistant: {out['answer']}\n")
+        print(f"Assistant [{mode}]: {out['answer']}\n")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--interactive", action="store_true")
+    parser.add_argument("--mode", choices=VALID_MODES, default="extended",
+                         help="Which pipeline to chat with in interactive mode (default: extended)")
+    parser.add_argument("--compare", action="store_true",
+                         help="In interactive mode, answer every message with all 3 modes at once")
     args = parser.parse_args()
     if args.interactive:
-        run_interactive()
+        run_interactive(mode=args.mode, compare=args.compare)
     else:
         run_demo()

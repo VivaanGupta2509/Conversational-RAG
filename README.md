@@ -40,6 +40,20 @@ python -m pytest tests/ -v  # unit + integration tests (29 tests)
 
 No API key is required for any of the above.
 
+**Interactive chat**, if you want to ask your own questions rather than the
+built-in demo conversations:
+
+```bash
+python run_demo.py --interactive                    # chat with "extended" (default)
+python run_demo.py --interactive --mode basic        # chat with basic only
+python run_demo.py --interactive --mode rewrite       # chat with rewrite only
+python run_demo.py --interactive --compare            # every message answered by all 3 at once
+```
+
+`--compare` is the most useful for seeing the effect directly: ask a
+standalone question, then a deliberately ambiguous follow-up ("how often do
+I need to rotate it?"), and watch how `basic` and `rewrite` diverge.
+
 ---
 
 ## Why a 3-way ablation instead of one "improved" pipeline
