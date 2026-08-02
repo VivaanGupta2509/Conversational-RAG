@@ -3,3 +3,8 @@ rank_bm25>=0.2.2
 numpy>=1.24
 anthropic>=0.30.0
 pytest>=7.4
+
+# Optional, only needed if RAG_USE_ST_EMBEDDINGS=1 (real neural embeddings
+# instead of the offline LSA fallback). Not installed by default because it
+# pulls in torch and downloads a model on first use.
+# sentence-transformers>=2.2

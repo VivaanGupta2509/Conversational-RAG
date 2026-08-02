@@ -1,17 +1,16 @@
 #!/usr/bin/env python3
 """
-Run a few multi-turn demo conversations through both the basic and improved
-pipelines and print a side-by-side comparison.
+Run a few multi-turn demo conversations through all three pipeline modes
+(basic / rewrite / extended) and print a side-by-side comparison.
 
 Usage:
     python run_demo.py                # run built-in demo conversations
-    python run_demo.py --interactive  # chat interactively (improved mode)
+    python run_demo.py --interactive  # chat interactively (extended mode)
 """
 import argparse
-import sys
 
 from src.corpus import load_corpus
-from src.pipeline import ConversationalRAG
+from src.pipeline import VALID_MODES, ConversationalRAG
 
 DEMO_CONVERSATIONS = [
     [
@@ -32,9 +31,9 @@ DEMO_CONVERSATIONS = [
 ]
 
 
-def print_turn(mode_label: str, out: dict, show_rewrite: bool):
-    print(f"  [{mode_label}]")
-    if show_rewrite and out["rewritten_query"] != out["query"]:
+def print_turn(mode: str, out: dict):
+    print(f"  [{mode}]")
+    if out["rewritten_query"] != out["query"]:
         print(f"    rewritten query -> {out['rewritten_query']}")
     ids = ", ".join(f"{r['doc_id']}({r['score']:.2f})" for r in out["retrieved"])
     print(f"    retrieved: {ids}")
@@ -44,27 +43,27 @@ def print_turn(mode_label: str, out: dict, show_rewrite: bool):
 def run_demo():
     docs = load_corpus()
     print(f"Generator: {ConversationalRAG(docs=docs, mode='basic').generator.name}")
-    print(f"Rewriter (improved mode): {ConversationalRAG(docs=docs, mode='improved').rewriter.name}")
+    print(f"Rewriter (rewrite/extended modes): {ConversationalRAG(docs=docs, mode='rewrite').rewriter.name}")
+    print(f"Modes compared: {', '.join(VALID_MODES)}")
     print("=" * 90)
 
     for i, conv in enumerate(DEMO_CONVERSATIONS, start=1):
         print(f"\nCONVERSATION {i}")
         print("-" * 90)
-        basic = ConversationalRAG(docs=docs, mode="basic")
-        improved = ConversationalRAG(docs=docs, mode="improved")
+        pipelines = {mode: ConversationalRAG(docs=docs, mode=mode) for mode in VALID_MODES}
         for turn_num, query in enumerate(conv, start=1):
             print(f"\nTurn {turn_num} — User: {query}")
-            b_out = basic.ask(query)
-            i_out = improved.ask(query)
-            print_turn("basic", b_out, show_rewrite=False)
-            print_turn("improved", i_out, show_rewrite=True)
+            for mode in VALID_MODES:
+                out = pipelines[mode].ask(query)
+                print_turn(mode, out)
         print()
 
 
 def run_interactive():
     docs = load_corpus()
-    pipeline = ConversationalRAG(docs=docs, mode="improved")
-    print("Interactive mode (improved pipeline). Type 'quit' to exit, 'reset' to clear history.\n")
+    pipeline = ConversationalRAG(docs=docs, mode="extended")
+    print("Interactive mode (extended pipeline: rewrite + hybrid + rerank).")
+    print("Type 'quit' to exit, 'reset' to clear history.\n")
     while True:
         try:
             query = input("You: ").strip()

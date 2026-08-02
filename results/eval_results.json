@@ -7,12 +7,33 @@
       "mrr": 0.7948717948717949,
       "keyword_coverage": 0.5897435897435898
     },
-    "improved": {
+    "rewrite": {
+      "n_turns": 13,
+      "recall_at_k": 0.9230769230769231,
+      "precision_at_k": 0.3333333333333333,
+      "mrr": 0.8461538461538461,
+      "keyword_coverage": 0.6923076923076923
+    },
+    "extended": {
       "n_turns": 13,
       "recall_at_k": 0.8461538461538461,
       "precision_at_k": 0.3076923076923077,
       "mrr": 0.8076923076923077,
-      "keyword_coverage": 0.6923076923076923
+      "keyword_coverage": 0.717948717948718
+    }
+  },
+  "deltas": {
+    "rewrite_vs_basic (effect of query rewriting alone)": {
+      "recall_at_k": 0.07692307692307698,
+      "precision_at_k": 0.025641025641025605,
+      "mrr": 0.05128205128205121,
+      "keyword_coverage": 0.10256410256410253
+    },
+    "extended_vs_rewrite (effect of hybrid BM25+embeddings [+rerank] alone)": {
+      "recall_at_k": -0.07692307692307698,
+      "precision_at_k": -0.025641025641025605,
+      "mrr": -0.038461538461538436,
+      "keyword_coverage": 0.02564102564102566
     }
   },
   "details": {
@@ -253,7 +274,244 @@
         "keyword_coverage": 0.0
       }
     ],
-    "improved": [
+    "rewrite": [
+      {
+        "conversation_id": "conv1",
+        "query": "What are the pricing tiers for NimbusStack?",
+        "rewritten_query": "What are the pricing tiers for NimbusStack?",
+        "retrieved_ids": [
+          "d1",
+          "d6",
+          "d14"
+        ],
+        "relevant_ids": [
+          "d1"
+        ],
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.3333333333333333,
+        "mrr": 1.0,
+        "answer": "NimbusStack offers three pricing tiers: Starter, Growth, and Enterprise. All tiers can be upgraded or downgraded at any time from the billing dashboard. (Source: Pricing Tiers, Support Tiers)",
+        "keyword_coverage": 1.0
+      },
+      {
+        "conversation_id": "conv1",
+        "query": "Does the Enterprise tier include HIPAA compliance?",
+        "rewritten_query": "Does the Enterprise tier include HIPAA compliance?",
+        "retrieved_ids": [
+          "d8",
+          "d15",
+          "d5"
+        ],
+        "relevant_ids": [
+          "d8"
+        ],
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.3333333333333333,
+        "mrr": 1.0,
+        "answer": "HIPAA compliance, including signed Business Associate Agreements, is available only on the Enterprise tier and requires enabling the Enterprise Compliance Add-on. NimbusStack supports compliance with GDPR and CCPA for all customers, including data processing agreements available on request. (Source: Compliance Certifications, API Rate Limits)",
+        "keyword_coverage": 1.0
+      },
+      {
+        "conversation_id": "conv1",
+        "query": "What about data retention for that tier?",
+        "rewritten_query": "What about data retention for that tier? (regarding: enterprise tier include hipaa compliance)",
+        "retrieved_ids": [
+          "d8",
+          "d7",
+          "d12"
+        ],
+        "relevant_ids": [
+          "d7"
+        ],
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.3333333333333333,
+        "mrr": 0.5,
+        "answer": "HIPAA compliance, including signed Business Associate Agreements, is available only on the Enterprise tier and requires enabling the Enterprise Compliance Add-on. NimbusStack supports compliance with GDPR and CCPA for all customers, including data processing agreements available on request. Enterprise customers can configure retention periods up to 1 year for compliance purposes. (Source: Compliance Certifications, Data Retention Policy)",
+        "keyword_coverage": 0.6666666666666666
+      },
+      {
+        "conversation_id": "conv2",
+        "query": "How does authentication work for the API?",
+        "rewritten_query": "How does authentication work for the API?",
+        "retrieved_ids": [
+          "d3",
+          "d15",
+          "d5"
+        ],
+        "relevant_ids": [
+          "d3"
+        ],
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.3333333333333333,
+        "mrr": 1.0,
+        "answer": "NimbusStack's API supports two authentication methods: static API keys and OAuth2 client credentials. API keys are scoped to a single project and should be rotated every 90 days for security. (Source: API Authentication, API Rate Limits)",
+        "keyword_coverage": 1.0
+      },
+      {
+        "conversation_id": "conv2",
+        "query": "How often do I need to rotate it?",
+        "rewritten_query": "How often do I need to rotate it? (regarding: authentication work api)",
+        "retrieved_ids": [
+          "d3",
+          "d15",
+          "d14"
+        ],
+        "relevant_ids": [
+          "d3"
+        ],
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.3333333333333333,
+        "mrr": 1.0,
+        "answer": "NimbusStack's API supports two authentication methods: static API keys and OAuth2 client credentials. API keys are scoped to a single project and should be rotated every 90 days for security. (Source: API Authentication, API Rate Limits)",
+        "keyword_coverage": 1.0
+      },
+      {
+        "conversation_id": "conv2",
+        "query": "Is there a rate limit I should know about?",
+        "rewritten_query": "Is there a rate limit I should know about? (regarding: often rotate regarding authentication api)",
+        "retrieved_ids": [
+          "d15",
+          "d3",
+          "d14"
+        ],
+        "relevant_ids": [
+          "d15"
+        ],
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.3333333333333333,
+        "mrr": 1.0,
+        "answer": "Exceeding the rate limit returns an HTTP 429 response with a Retry-After header. The NimbusStack API enforces rate limits of 100 requests per minute for Starter tier, 1000 requests per minute for Growth tier, and custom negotiated limits for Enterprise tier. API keys are scoped to a single project and should be rotated every 90 days for security. (Source: API Rate Limits, API Authentication)",
+        "keyword_coverage": 1.0
+      },
+      {
+        "conversation_id": "conv3",
+        "query": "What's the uptime guarantee?",
+        "rewritten_query": "What's the uptime guarantee?",
+        "retrieved_ids": [
+          "d5",
+          "d1",
+          "d3"
+        ],
+        "relevant_ids": [
+          "d5"
+        ],
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.3333333333333333,
+        "mrr": 1.0,
+        "answer": "If uptime falls below this guarantee, customers are eligible for service credits ranging from 10% to 50% of their monthly bill, depending on the severity of the shortfall. NimbusStack guarantees 99.95% uptime per calendar month for Growth and Enterprise customers. (Source: Service Level Agreement, Pricing Tiers)",
+        "keyword_coverage": 1.0
+      },
+      {
+        "conversation_id": "conv3",
+        "query": "What happens if you don't meet it?",
+        "rewritten_query": "What happens if you don't meet it? (regarding: what's uptime guarantee service level)",
+        "retrieved_ids": [
+          "d5",
+          "d1",
+          "d3"
+        ],
+        "relevant_ids": [
+          "d5"
+        ],
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.3333333333333333,
+        "mrr": 1.0,
+        "answer": "If uptime falls below this guarantee, customers are eligible for service credits ranging from 10% to 50% of their monthly bill, depending on the severity of the shortfall. NimbusStack guarantees 99.95% uptime per calendar month for Growth and Enterprise customers. (Source: Service Level Agreement, Pricing Tiers)",
+        "keyword_coverage": 1.0
+      },
+      {
+        "conversation_id": "conv3",
+        "query": "Can I get support during one of those?",
+        "rewritten_query": "Can I get support during one of those? (regarding: happens don't meet regarding service)",
+        "retrieved_ids": [
+          "d6",
+          "d5",
+          "d16"
+        ],
+        "relevant_ids": [
+          "d16",
+          "d6"
+        ],
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.6666666666666666,
+        "mrr": 1.0,
+        "answer": "Premium support customers also get a dedicated Slack channel with the NimbusStack engineering team. NimbusStack provides three support tiers: Community support via forums for Starter customers, Standard support with a 24-hour email response time for Growth customers, and Premium support with 24/7 phone and chat access and a 1-hour response time for critical issues for Enterprise customers. If uptime falls below this guarantee, customers are eligible for service credits ranging from 10% to 50% of their monthly bill, depending on the severity of the shortfall. (Source: Support Tiers, Service Level Agreement)",
+        "keyword_coverage": 0.0
+      },
+      {
+        "conversation_id": "conv4",
+        "query": "Can I restrict which regions my app deploys to?",
+        "rewritten_query": "Can I restrict which regions my app deploys to?",
+        "retrieved_ids": [
+          "d4",
+          "d9",
+          "d2"
+        ],
+        "relevant_ids": [
+          "d4"
+        ],
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.3333333333333333,
+        "mrr": 1.0,
+        "answer": "NimbusStack deploys applications to three regions: us-east-1, eu-west-1, and ap-southeast-1. Customers on the Growth and Enterprise tiers can choose a specific region for data residency requirements. (Source: Deployment Regions, Networking and VPC)",
+        "keyword_coverage": 1.0
+      },
+      {
+        "conversation_id": "conv4",
+        "query": "Does that also apply to backups?",
+        "rewritten_query": "Does that also apply to backups? (regarding: restrict which regions app deployment)",
+        "retrieved_ids": [
+          "d4",
+          "d12",
+          "d9"
+        ],
+        "relevant_ids": [
+          "d12"
+        ],
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.3333333333333333,
+        "mrr": 0.5,
+        "answer": "NimbusStack deploys applications to three regions: us-east-1, eu-west-1, and ap-southeast-1. Starter tier customers are automatically deployed to the nearest available region. Enterprise tier backups are retained for 30 days by default, with an option to extend retention to 1 year for an additional fee. (Source: Deployment Regions, Backup Policy)",
+        "keyword_coverage": 0.3333333333333333
+      },
+      {
+        "conversation_id": "conv5",
+        "query": "What triggers autoscaling?",
+        "rewritten_query": "What triggers autoscaling?",
+        "retrieved_ids": [
+          "d10",
+          "d1",
+          "d3"
+        ],
+        "relevant_ids": [
+          "d10"
+        ],
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.3333333333333333,
+        "mrr": 1.0,
+        "answer": "Enterprise customers can define custom scaling triggers based on request queue depth. (Source: Autoscaling, Pricing Tiers)",
+        "keyword_coverage": 0.0
+      },
+      {
+        "conversation_id": "conv5",
+        "query": "Can I get notified before it gets there?",
+        "rewritten_query": "Can I get notified before it gets there? (regarding: triggers autoscaling)",
+        "retrieved_ids": [
+          "d10",
+          "d1",
+          "d3"
+        ],
+        "relevant_ids": [
+          "d11"
+        ],
+        "recall_at_k": 0.0,
+        "precision_at_k": 0.0,
+        "mrr": 0.0,
+        "answer": "Enterprise customers can define custom scaling triggers based on request queue depth. There is a 5-minute cooldown period after a scaling event to prevent thrashing. (Source: Autoscaling, Pricing Tiers)",
+        "keyword_coverage": 0.0
+      }
+    ],
+    "extended": [
       {
         "conversation_id": "conv1",
         "query": "What are the pricing tiers for NimbusStack?",
@@ -278,8 +536,8 @@
         "rewritten_query": "Does the Enterprise tier include HIPAA compliance?",
         "retrieved_ids": [
           "d8",
-          "d12",
-          "d4"
+          "d4",
+          "d12"
         ],
         "relevant_ids": [
           "d8"
@@ -287,7 +545,7 @@
         "recall_at_k": 1.0,
         "precision_at_k": 0.3333333333333333,
         "mrr": 1.0,
-        "answer": "HIPAA compliance, including signed Business Associate Agreements, is available only on the Enterprise tier and requires enabling the Enterprise Compliance Add-on. NimbusStack supports compliance with GDPR and CCPA for all customers, including data processing agreements available on request. Enterprise tier backups are retained for 30 days by default, with an option to extend retention to 1 year for an additional fee. (Source: Compliance Certifications, Backup Policy)",
+        "answer": "HIPAA compliance, including signed Business Associate Agreements, is available only on the Enterprise tier and requires enabling the Enterprise Compliance Add-on. NimbusStack supports compliance with GDPR and CCPA for all customers, including data processing agreements available on request. Customers on the Growth and Enterprise tiers can choose a specific region for data residency requirements. (Source: Compliance Certifications, Deployment Regions)",
         "keyword_coverage": 1.0
       },
       {
@@ -332,7 +590,7 @@
         "rewritten_query": "How often do I need to rotate it? (regarding: authentication work api)",
         "retrieved_ids": [
           "d3",
-          "d14",
+          "d15",
           "d9"
         ],
         "relevant_ids": [
@@ -341,7 +599,7 @@
         "recall_at_k": 1.0,
         "precision_at_k": 0.3333333333333333,
         "mrr": 1.0,
-        "answer": "NimbusStack's API supports two authentication methods: static API keys and OAuth2 client credentials. API keys are scoped to a single project and should be rotated every 90 days for security. (Source: API Authentication, Third-Party Integrations)",
+        "answer": "NimbusStack's API supports two authentication methods: static API keys and OAuth2 client credentials. API keys are scoped to a single project and should be rotated every 90 days for security. (Source: API Authentication, API Rate Limits)",
         "keyword_coverage": 1.0
       },
       {
@@ -369,7 +627,7 @@
         "retrieved_ids": [
           "d5",
           "d11",
-          "d4"
+          "d6"
         ],
         "relevant_ids": [
           "d5"
@@ -377,7 +635,7 @@
         "recall_at_k": 1.0,
         "precision_at_k": 0.3333333333333333,
         "mrr": 1.0,
-        "answer": "If uptime falls below this guarantee, customers are eligible for service credits ranging from 10% to 50% of their monthly bill, depending on the severity of the shortfall. NimbusStack guarantees 99.95% uptime per calendar month for Growth and Enterprise customers. (Source: Service Level Agreement, Billing Alerts)",
+        "answer": "If uptime falls below this guarantee, customers are eligible for service credits ranging from 10% to 50% of their monthly bill, depending on the severity of the shortfall. NimbusStack guarantees 99.95% uptime per calendar month for Growth and Enterprise customers. Customers can configure budget threshold alerts that trigger an email or webhook notification once spending crosses a defined percentage of the monthly budget. (Source: Service Level Agreement, Billing Alerts)",
         "keyword_coverage": 1.0
       },
       {
@@ -386,8 +644,8 @@
         "rewritten_query": "What happens if you don't meet it? (regarding: what's uptime guarantee service level)",
         "retrieved_ids": [
           "d5",
-          "d1",
-          "d3"
+          "d16",
+          "d6"
         ],
         "relevant_ids": [
           "d5"
@@ -395,7 +653,7 @@
         "recall_at_k": 1.0,
         "precision_at_k": 0.3333333333333333,
         "mrr": 1.0,
-        "answer": "If uptime falls below this guarantee, customers are eligible for service credits ranging from 10% to 50% of their monthly bill, depending on the severity of the shortfall. NimbusStack guarantees 99.95% uptime per calendar month for Growth and Enterprise customers. (Source: Service Level Agreement, Pricing Tiers)",
+        "answer": "If uptime falls below this guarantee, customers are eligible for service credits ranging from 10% to 50% of their monthly bill, depending on the severity of the shortfall. NimbusStack guarantees 99.95% uptime per calendar month for Growth and Enterprise customers. (Source: Service Level Agreement, Incident Response)",
         "keyword_coverage": 1.0
       },
       {
@@ -403,8 +661,8 @@
         "query": "Can I get support during one of those?",
         "rewritten_query": "Can I get support during one of those? (regarding: happens don't meet regarding service)",
         "retrieved_ids": [
-          "d6",
           "d16",
+          "d6",
           "d5"
         ],
         "relevant_ids": [
@@ -414,8 +672,8 @@
         "recall_at_k": 1.0,
         "precision_at_k": 0.6666666666666666,
         "mrr": 1.0,
-        "answer": "Premium support customers also get a dedicated Slack channel with the NimbusStack engineering team. NimbusStack provides three support tiers: Community support via forums for Starter customers, Standard support with a 24-hour email response time for Growth customers, and Premium support with 24/7 phone and chat access and a 1-hour response time for critical issues for Enterprise customers. Enterprise customers with Premium support can request a live incident bridge call during major outages. (Source: Support Tiers, Incident Response)",
-        "keyword_coverage": 0.3333333333333333
+        "answer": "Enterprise customers with Premium support can request a live incident bridge call during major outages. For incidents affecting Growth and Enterprise customers, a postmortem report is published within 5 business days of resolution. Premium support customers also get a dedicated Slack channel with the NimbusStack engineering team. (Source: Incident Response, Support Tiers)",
+        "keyword_coverage": 0.6666666666666666
       },
       {
         "conversation_id": "conv4",
@@ -440,9 +698,9 @@
         "query": "Does that also apply to backups?",
         "rewritten_query": "Does that also apply to backups? (regarding: restrict which regions app deployment)",
         "retrieved_ids": [
-          "d9",
           "d7",
-          "d5"
+          "d9",
+          "d14"
         ],
         "relevant_ids": [
           "d12"
@@ -450,7 +708,7 @@
         "recall_at_k": 0.0,
         "precision_at_k": 0.0,
         "mrr": 0.0,
-        "answer": "Firewall rules can be configured per project to restrict inbound traffic by IP range. NimbusStack supports VPC peering and private endpoints for customers on the Growth and Enterprise tiers, allowing traffic to bypass the public internet. Backups are subject to a separate retention schedule described in the backup policy documentation. (Source: Networking and VPC, Data Retention Policy)",
+        "answer": "Backups are subject to a separate retention schedule described in the backup policy documentation. Enterprise customers can configure retention periods up to 1 year for compliance purposes. Firewall rules can be configured per project to restrict inbound traffic by IP range. (Source: Data Retention Policy, Networking and VPC)",
         "keyword_coverage": 0.0
       },
       {
@@ -459,8 +717,8 @@
         "rewritten_query": "What triggers autoscaling?",
         "retrieved_ids": [
           "d10",
-          "d1",
-          "d3"
+          "d15",
+          "d16"
         ],
         "relevant_ids": [
           "d10"
@@ -468,7 +726,7 @@
         "recall_at_k": 1.0,
         "precision_at_k": 0.3333333333333333,
         "mrr": 1.0,
-        "answer": "Enterprise customers can define custom scaling triggers based on request queue depth. (Source: Autoscaling, Pricing Tiers)",
+        "answer": "Enterprise customers can define custom scaling triggers based on request queue depth. (Source: Autoscaling, API Rate Limits)",
         "keyword_coverage": 0.0
       },
       {
