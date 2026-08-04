@@ -76,9 +76,7 @@ this corpus, which the old bundled comparison would have hidden.
 ---
 
 ## Architecture
-```## Architecture
-
-```text
+```
                          ┌──────────────────────────────┐
                          │       ConversationalRAG      │
                          │        src/pipeline.py       │
@@ -155,18 +153,20 @@ this corpus, which the old bundled comparison would have hidden.
                          │            ↓                 │
                          │       Next Query             │
                          └──────────────────────────────┘
+```
 
-| Component | Description |
-|---|---|
-| **`src/corpus.py`** | Loads the synthetic document corpus from `data/corpus.json`. |
-| **`src/rewriter.py`** | Handles rule-based or Claude-based query rewriting for conversational follow-ups. |
-| **`src/retrieval.py`** | Implements TF-IDF retrieval and the extended BM25 + embedding hybrid retriever. |
-| **`src/embeddings.py`** | Provides offline SVD-based embeddings or optional SentenceTransformer embeddings. |
-| **`src/generator.py`** | Provides extractive generation or optional Claude-based grounded generation. |
-| **`src/pipeline.py`** | Orchestrates rewriting, retrieval, generation, and conversation history. |
-| **`src/evaluate.py`** | Calculates Recall@k, Precision@k, MRR, and answer-quality metrics across all modes. |
-| **`run_demo.py`** | Runs the scripted comparison or interactive demo. |
-| **`run_eval.py`** | Runs evaluation and writes results to `results/`. |
+### Components
+```
+src/corpus.py -  Loads the synthetic document corpus from `data/corpus.json`. 
+src/rewriter.py - Handles rule-based or Claude-based query rewriting for conversational follow-ups. 
+src/retrieval.py - Implements TF-IDF retrieval and the extended BM25 + embedding hybrid retriever. 
+src/embeddings.py -Provides offline SVD-based embeddings or optional SentenceTransformer embeddings. 
+src/generator.py - Provides extractive generation or optional Claude-based grounded generation. 
+src/pipeline.py - Orchestrates rewriting, retrieval, generation, and conversation history. 
+src/evaluate.py - Calculates Recall@k, Precision@k, MRR, and answer-quality metrics across all modes. 
+run_demo.py - Runs the scripted comparison or interactive demo. 
+run_eval.py - Runs evaluation and writes results to `results/`. 
+
 
  BASIC
  Query ──────────► TF-IDF ──────────► Generate
