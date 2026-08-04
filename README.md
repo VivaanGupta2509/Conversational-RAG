@@ -76,77 +76,120 @@ this corpus, which the old bundled comparison would have hidden.
 ---
 
 ## Architecture
+```## Architecture
 
+```text
+                         ┌──────────────────────────────┐
+                         │       ConversationalRAG      │
+                         │        src/pipeline.py       │
+                         │                              │
+                         │  basic │ rewrite │ extended  │
+                         │     In-memory history        │
+                         └──────────────┬───────────────┘
+                                        │
+                                  User Query
+                                        │
+                                        ▼
+                ┌───────────────────────────────────────────────┐
+                │              1. QUERY REWRITING               │
+                │                 src/rewriter.py               │
+                │                                               │
+                │  BASIC ────────────────► Skip                 │
+                │                                               │
+                │  REWRITE / EXTENDED ───► RuleBased / LLM      │
+                │                          Rewriter             │
+                │                                               │
+                │  Converts follow-up queries into standalone   │
+                │  queries using conversation history.          │
+                └──────────────────────────┬────────────────────┘
+                                           │
+                              Standalone / Rewritten Query
+                                           │
+                                           ▼
+        ┌─────────────────────────────────────────────────────────────────┐
+        │                       2. DOCUMENT RETRIEVAL                     │
+        │                          src/retrieval.py                       │
+        │                                                                 │
+        │   ┌──────────────────────┐       ┌──────────────────────────┐   │
+        │   │ BASIC / REWRITE      │       │ EXTENDED                 │   │
+        │   │                      │       │                          │   │
+        │   │ BasicRetriever       │       │ HybridRetriever          │   │
+        │   │                      │       │                          │   │
+        │   │ TF-IDF               │       │ BM25 + Embeddings        │   │
+        │   │ +                    │       │       ↓                  │   │
+        │   │ Cosine Similarity    │       │ Score Fusion             │   │
+        │   │                      │       │       ↓                  │   │
+        │   │ → Top-k Documents    │       │ Optional Reranking       │   │
+        │   └──────────────────────┘       │       ↓                  │   │
+        │                                  │ → Top-k Documents        │   │
+        │                                  └──────────────────────────┘   │
+        └──────────────────────────────────────┬──────────────────────────┘
+                                               │
+                                      Relevant Documents
+                                               │
+                                               ▼
+                ┌───────────────────────────────────────────────┐
+                │                3. ANSWER GENERATION           │
+                │                  src/generator.py             │
+                │                                               │
+                │       ┌────────────────────────────────┐      │
+                │       │      SAME ACROSS ALL MODES     │      │
+                │       └────────────────────────────────┘      │
+                │                                               │
+                │   ExtractiveGenerator  → Sentence extraction  │
+                │   LLMGenerator         → Claude (optional)    │
+                │                                               │
+                │                    ↓                          │
+                │               Final Answer                    │
+                └──────────────────────────┬────────────────────┘
+                                           │
+                                           ▼
+                         ┌──────────────────────────────┐
+                         │       4. CONVERSATION        │
+                         │            MEMORY            │
+                         │                              │
+                         │  query + rewrite + retrieved │
+                         │  docs + answer               │
+                         │            ↓                 │
+                         │      self.history            │
+                         │            ↓                 │
+                         │       Next Query             │
+                         └──────────────────────────────┘
+
+| Component | Description |
+|---|---|
+| **`src/corpus.py`** | Loads the synthetic document corpus from `data/corpus.json`. |
+| **`src/rewriter.py`** | Handles rule-based or Claude-based query rewriting for conversational follow-ups. |
+| **`src/retrieval.py`** | Implements TF-IDF retrieval and the extended BM25 + embedding hybrid retriever. |
+| **`src/embeddings.py`** | Provides offline SVD-based embeddings or optional SentenceTransformer embeddings. |
+| **`src/generator.py`** | Provides extractive generation or optional Claude-based grounded generation. |
+| **`src/pipeline.py`** | Orchestrates rewriting, retrieval, generation, and conversation history. |
+| **`src/evaluate.py`** | Calculates Recall@k, Precision@k, MRR, and answer-quality metrics across all modes. |
+| **`run_demo.py`** | Runs the scripted comparison or interactive demo. |
+| **`run_eval.py`** | Runs evaluation and writes results to `results/`. |
+
+ BASIC
+ Query ──────────► TF-IDF ──────────► Generate
+                    │
+                  Top-k
+
+
+ REWRITE
+ Query ──► Rewrite ──► TF-IDF ──────► Generate
+             ▲
+             │
+          History
+
+
+ EXTENDED
+ Query ──► Rewrite ──► BM25 + Embeddings
+             ▲                 │
+             │              Rerank
+          History              │
+                               ▼
+                            Generate
 ```
-                    ┌─────────────────────────────────────────┐
-                    │              ConversationalRAG             │
-                    │              (src/pipeline.py)               │
-                    │  mode ∈ {basic, rewrite, extended}             │
-                    └─────────────────────────────────────────────┘
- user query                 │
-     │                      ▼
-     │            ┌───────────────────┐   history (rewrite/extended only)
-     │            │  Rewriter           │◄──────────────────────────┐
-     │            │  src/rewriter.py     │                            │
-     │            │  (skipped in "basic")│                            │
-     │            └───────────────────────┘                          │
-     │                      │ rewritten / standalone query            │
-     │                      ▼                                        │
-     │       ┌──────────────────────────┬─────────────────────────┐  │
-     │       │  basic & rewrite modes:    │  extended mode only:      │  │
-     │       │  BasicRetriever              │  HybridRetriever            │  │
-     │       │  src/retrieval.py              │  src/retrieval.py             │  │
-     │       │  TF-IDF cosine similarity        │  BM25 + embeddings              │  │
-     │       │  (same class, same params)         │  (src/embeddings.py)             │  │
-     │       │                                       │  [+ optional lexical rerank]       │  │
-     │       └──────────────────────────┴─────────────────────────┘  │
-     │                      │ top-k docs                              │
-     │                      ▼                                        │
-     │            ┌───────────────────┐                              │
-     │            │  Generator          │                              │
-     │            │  src/generator.py    │                              │
-     │            │  extractive (free)    │                              │
-     │            │  or Claude (opt.)       │                              │
-     │            │  — SAME across all      │                              │
-     │            │    three modes            │                              │
-     │            └───────────────────────┘                              │
-     │                      │ answer                                    │
-     └──────────────────────┴───────────────────────────────────────────┘
-                     turn appended to history
-```
 
-- **`src/corpus.py`** — loads the synthetic document set from `data/corpus.json`.
-- **`src/retrieval.py`**
-  - `BasicRetriever` — TF-IDF cosine similarity. Used, unmodified, by both
-    `basic` and `rewrite` modes.
-  - `HybridRetriever` — BM25 (lexical) + embeddings (semantic), combined via
-    a normalized weighted sum, with an optional lexical-overlap reranking
-    stage (`use_rerank=True/False`). Used only by `extended`.
-- **`src/embeddings.py`** — embedding backends for `HybridRetriever`:
-  - `LocalSVDEmbedder` (default) — offline LSA (TF-IDF + TruncatedSVD), no
-    downloads, no API key.
-  - `SentenceTransformerEmbedder` (opt-in) — real neural embeddings
-    (`all-MiniLM-L6-v2`), used only if `RAG_USE_ST_EMBEDDINGS=1` and the
-    package/model are available.
-- **`src/rewriter.py`** — `RuleBasedRewriter` (heuristic pronoun/ellipsis
-  detection + prior-turn keyword injection, no API needed) and `LLMRewriter`
-  (Claude-backed, used automatically if `ANTHROPIC_API_KEY` is set). Used by
-  `rewrite` and `extended`; skipped entirely in `basic`.
-- **`src/generator.py`** — `ExtractiveGenerator` (sentence-overlap extraction,
-  no API needed) and `LLMGenerator` (Claude-backed). Identical across all
-  three modes, so answer-quality differences are attributable to retrieval,
-  not generation.
-- **`src/pipeline.py`** — `ConversationalRAG` class: wires the mode-specific
-  rewriter/retriever together with the shared generator, tracks multi-turn
-  history.
-- **`src/evaluate.py`** — retrieval metrics (Recall@k, Precision@k, MRR) +
-  keyword-coverage answer-quality proxy; `run_evaluation()` runs all three
-  modes over `data/eval_set.json` and computes the two isolated deltas.
-- **`run_demo.py`** — CLI demo (scripted 3-way comparison or `--interactive`,
-  which uses `extended`).
-- **`run_eval.py`** — CLI evaluation runner, writes `results/`.
-
----
 
 ## Document set
 
